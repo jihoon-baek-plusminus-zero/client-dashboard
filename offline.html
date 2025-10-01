@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오프라인 - Client Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      max-width: 600px;
+    }
+
+    .icon {
+      font-size: 80px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+
+    .retry-button {
+      background: white;
+      color: #667eea;
+      border: none;
+      padding: 15px 40px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .retry-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .retry-button:active {
+      transform: translateY(0);
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">🌐</div>
+    <h1>인터넷 연결을 확인해주세요</h1>
+    <p>
+      Client Dashboard에 연결할 수 없습니다.<br>
+      인터넷 연결을 확인한 후 다시 시도해주세요.
+    </p>
+    <button class="retry-button" onclick="retry()">다시 시도</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    function retry() {
+      const button = document.querySelector('.retry-button');
+      const status = document.getElementById('status');
+      
+      button.disabled = true;
+      button.textContent = '연결 중...';
+      status.textContent = '서버에 연결하는 중입니다...';
+      
+      // 원래 URL로 다시 로드
+      setTimeout(() => {
+        window.location.href = 'https://client.plusminus-zero.studio';
+      }, 500);
+    }
+
+    // 3초마다 자동으로 연결 확인
+    setInterval(() => {
+      fetch('https://client.plusminus-zero.studio', { mode: 'no-cors' })
+        .then(() => {
+          window.location.href = 'https://client.plusminus-zero.studio';
+        })
+        .catch(() => {
+          // 여전히 오프라인
+        });
+    }, 3000);
+  </script>
+</body>
+</html>
+
+

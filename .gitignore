@@ -1,0 +1,28 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+out/
+
+# macOS
+.DS_Store
+*.log
+
+# npm
+npm-debug.log*
+package-lock.json
+
+# IDE
+.vscode/
+.idea/
+
+# Electron
+*.dmg
+*.exe
+*.zip
+*.blockmap
+
+# Temporary files
+*.tmp
+*.temp
