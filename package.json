@@ -47,7 +47,10 @@
         }
       ],
       "icon": "assets/icon.icns",
-      "identity": null
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "win": {
       "target": [
@@ -69,9 +72,8 @@
       "createStartMenuShortcut": true
     },
     "publish": {
-      "provider": "github",
-      "owner": "jihoon-baek-plusminus-zero",
-      "repo": "client-dashboard"
+      "provider": "generic",
+      "url": "https://your-update-server.com/updates"
     }
   }
 }
